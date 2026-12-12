@@ -63,7 +63,6 @@
                 <a href="#" class="py-4 text-bmkg-orange border-b-2 border-bmkg-orange">BERANDA</a>
                 <a href="#" class="py-4 hover:text-bmkg-orange transition-colors">CUACA</a>
                 <a href="#" class="py-4 hover:text-bmkg-orange transition-colors">IKLIM</a>
-                <a href="#" class="py-4 hover:text-bmkg-orange transition-colors">GEMPA BUMI</a>
                 <a href="#" class="py-4 hover:text-bmkg-orange transition-colors">INASIAM</a>
                 <a href="#" class="py-4 hover:text-bmkg-orange transition-colors">PUBLIKASI</a>
                 <a href="#" class="py-4 hover:text-bmkg-orange transition-colors">TENTANG KAMI</a>

@@ -4,7 +4,6 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Cache; // Wajib ditambahkan untuk fitur Cache
 use App\Models\Article; 
-use App\Models\Station; 
 
 Route::get('/', function () {
     
@@ -74,7 +73,6 @@ Route::get('/', function () {
 
     // 5. Muat data lainnya dan tampilkan View
     $articles = Article::latest()->get();
-    $stations = Station::all();
     
-    return view('welcome', compact('articles', 'presentWeather', 'stations'));
+    return view('welcome', compact('articles', 'presentWeather'));
 });

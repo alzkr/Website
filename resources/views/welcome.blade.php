@@ -201,62 +201,13 @@
     </div>
     
     <!-- ========================================== -->
-    <!-- 4. DASBOR DATA REALTIME (Gempa & Metar)    -->
+    <!-- 4. DASBOR DATA REALTIME (Metar)           -->
     <!-- ========================================== -->
     <div class="mb-16">
         <h2 class="text-2xl font-bold text-bmkg-blue mb-6">Dasbor Data Realtime</h2>
         
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="grid grid-cols-1 gap-6">
             
-            <!-- WIDGET KIRI: GEMPA TERKINI -->
-            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex flex-col justify-between hover:shadow-md transition">
-                <div class="flex justify-between items-start mb-6">
-                    <div class="flex items-center gap-3">
-                        <div class="p-2 bg-red-50 text-red-500 rounded-lg">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                        </div>
-                        <div>
-                            <h3 class="font-bold text-gray-900 text-sm uppercase tracking-wide">Gempa Terkini</h3>
-                            <p class="text-xs text-gray-500 mt-0.5">02 Jul 2026 - 11:47 WITA</p>
-                        </div>
-                    </div>
-                    <span class="px-3 py-1 bg-red-50 text-red-600 text-[10px] font-bold rounded-full border border-red-100 tracking-wider">
-                        TIDAK BERPOTENSI TSUNAMI
-                    </span>
-                </div>
-                
-                <div class="flex flex-col sm:flex-row gap-6 mb-6">
-                    <div class="w-24 h-24 mx-auto sm:mx-0 bg-blue-50 rounded-full flex-shrink-0 flex items-center justify-center relative border border-blue-100">
-                        <div class="absolute w-16 h-16 rounded-full border-2 border-red-300 animate-ping opacity-60"></div>
-                        <div class="absolute w-10 h-10 rounded-full border border-red-400 opacity-80"></div>
-                        <div class="w-3 h-3 bg-red-500 rounded-full z-10 shadow-sm"></div>
-                    </div>
-                    
-                    <div class="grid grid-cols-2 gap-3 w-full">
-                        <div class="bg-gray-50 p-3 rounded-xl border border-gray-100">
-                            <div class="text-[10px] font-bold text-gray-400 mb-1 uppercase tracking-wider">Magnitudo</div>
-                            <div class="text-lg font-extrabold text-red-600">M 5.2</div>
-                        </div>
-                        <div class="bg-gray-50 p-3 rounded-xl border border-gray-100">
-                            <div class="text-[10px] font-bold text-gray-400 mb-1 uppercase tracking-wider">Kedalaman</div>
-                            <div class="text-lg font-bold text-gray-800">10 km</div>
-                        </div>
-                        <div class="bg-gray-50 p-3 rounded-xl border border-gray-100">
-                            <div class="text-[10px] font-bold text-gray-400 mb-1 uppercase tracking-wider">Lokasi</div>
-                            <div class="text-sm font-bold text-gray-800">Laut Flores</div>
-                        </div>
-                        <div class="bg-gray-50 p-3 rounded-xl border border-gray-100">
-                            <div class="text-[10px] font-bold text-gray-400 mb-1 uppercase tracking-wider">Koordinat</div>
-                            <div class="text-sm font-bold text-gray-800">8.42&deg;S 120.88&deg;E</div>
-                        </div>
-                    </div>
-                </div>
-                
-                <button class="w-full py-3 text-sm font-bold text-gray-600 border border-gray-200 rounded-xl hover:bg-gray-50 transition flex items-center justify-center gap-2">
-                    Lihat Semua Gempa <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-                </button>
-            </div>
-
             <!-- WIDGET KANAN: CUACA BANDARA (METAR) -->
             <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex flex-col justify-between hover:shadow-md transition">
                 <div class="flex justify-between items-start mb-4">
@@ -308,44 +259,17 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- 5. PETA OBSERVASI NTT (WEBGIS)             -->
-    <!-- ========================================== -->
-    <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm mb-16 border border-gray-100">
-        <div class="flex justify-between items-start mb-6">
-            <div>
-                <h2 class="text-2xl font-bold text-bmkg-blue">Peta Observasi NTT</h2>
-                <p class="text-gray-500 text-sm mt-1">Data pos pengamatan otomatis secara realtime</p>
-            </div>
-            <div class="flex items-center gap-2 bg-green-50 px-3 py-1.5 rounded-full border border-green-100">
-                <span class="relative flex h-2.5 w-2.5">
-                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
-                </span>
-                <span class="text-xs font-bold text-green-700 tracking-wider">LIVE</span>
-            </div>
-        </div>
-        <div id="map-ntt" class="w-full h-[500px] rounded-2xl border border-blue-100 shadow-inner z-10"></div>
-    </div>
-
-    <!-- ========================================== -->
-    <!-- 6. LAYANAN INFORMASI                       -->
+    <!-- 5. LAYANAN INFORMASI                       -->
     <!-- ========================================== -->
     <div class="mb-8">
         <h2 class="text-xl font-bold text-bmkg-blue mb-6">Layanan Informasi</h2>
-        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
             
             <a href="#" class="bg-red-50 hover:bg-red-100/70 border border-red-100 rounded-2xl p-5 text-center transition group shadow-sm">
                 <div class="mx-auto bg-white text-red-500 w-12 h-12 rounded-xl flex items-center justify-center shadow-sm group-hover:scale-105 transition mb-3">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
                 </div>
                 <span class="font-bold text-red-700 text-sm block">Peringatan Dini</span>
-            </a>
-            
-            <a href="#" class="bg-orange-50 hover:bg-orange-100/70 border border-orange-100 rounded-2xl p-5 text-center transition group shadow-sm">
-                <div class="mx-auto bg-white text-bmkg-orange w-12 h-12 rounded-xl flex items-center justify-center shadow-sm group-hover:scale-105 transition mb-3">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                </div>
-                <span class="font-bold text-orange-800 text-sm block">Info Gempa</span>
             </a>
             
             <a href="#" class="bg-yellow-50 hover:bg-yellow-100/70 border border-yellow-100 rounded-2xl p-5 text-center transition group shadow-sm">
@@ -373,40 +297,4 @@
     </div>
 
 </div>
-
-    <!-- ========================================== -->
-    <!-- SCRIPT LEAFLET JS UNTUK PETA INTERAKTIF    -->
-    <!-- ========================================== -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            var map = L.map('map-ntt').setView([-8.6500, 121.0800], 7);
-
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                maxZoom: 18,
-                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-            }).addTo(map);
-
-            var stationsData = @json($stations);
-
-            stationsData.forEach(function(station) {
-                if(station.latitude && station.longitude) {
-                    var marker = L.marker([station.latitude, station.longitude]).addTo(map);
-                    
-                    var popupContent = `
-                        <div class="text-center">
-                            <b class="text-bmkg-blue">${station.name}</b><br>
-                            <span class="text-xs text-gray-600">
-                                Suhu: ${station.temperature ? station.temperature + '&deg;C' : '-'} | 
-                                Hujan: ${station.rainfall ? station.rainfall : '-'}
-                            </span>
-                        </div>
-                    `;
-                    marker.bindPopup(popupContent);
-                }
-            });
-        });
-    </script>
 @endsection
