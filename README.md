@@ -56,11 +56,13 @@ php artisan key:generate
 
 Buka file `.env` dengan editor teks, lalu sesuaikan bagian berikut.
 
-**a. API key BMKG.** Tanpa key ini, kotak cuaca akan menampilkan "API Bermasalah". Key tidak disimpan di GitHub demi keamanan, jadi minta ke pengelola proyek lalu isi:
+**a. API key BMKG.** Tanpa key ini, kotak cuaca akan menampilkan "API Bermasalah". Key tidak disimpan di GitHub demi keamanan. Minta key langsung ke Zikri (pengelola proyek), lalu isi secara manual:
 
 ```env
-BMKG_API_KEY=isi_key_dari_pengelola
+BMKG_API_KEY=isi_key_dari_zikri
 ```
+
+Key ini milik pribadi pengelola proyek: simpan hanya di `.env` di komputer Anda, jangan dibagikan ulang, jangan ditulis di kode, dan jangan di-commit.
 
 **b. Database.** Pilih salah satu:
 
