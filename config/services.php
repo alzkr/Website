@@ -41,6 +41,9 @@ return [
         // Kode wilayah adm4 default: Kel. Mauliru, Kec. Kambera, Kab. Sumba Timur, NTT
         // (lokasi Stasiun Meteorologi Umbu Mehang Kunda, Waingapu)
         'default_adm4' => env('BMKG_DEFAULT_ADM4', '53.11.16.1004'),
+        // Kabupaten yang wilayahnya bisa dipilih pengunjung (bmkg:sync-wilayah):
+        // Sumba Timur, Sumba Barat, Sumba Tengah, Sumba Barat Daya
+        'wilayah_adm2' => ['53.11', '53.12', '53.17', '53.18'],
     ],
 
 ];

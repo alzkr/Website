@@ -24,7 +24,7 @@ class BmkgService
      * Catatan: endpoint present-weather hanya menerima adm4. Parameter lat/lon ditolak
      * dengan error 400, jadi fitur "deteksi lokasi" lama tidak pernah berfungsi dan dihapus.
      *
-     * @return array{lokasi: string, provinsi: string, suhu: mixed, kondisi: string, kelembapan: mixed, angin: mixed, jarak_pandang: mixed, ikon: ?string}
+     * @return array{adm4: ?string, desa: ?string, kecamatan: ?string, lokasi: string, provinsi: string, suhu: mixed, kondisi: string, kelembapan: mixed, angin: mixed, jarak_pandang: mixed, ikon: ?string}
      */
     public function presentWeather(?string $adm4 = null): array
     {
@@ -71,6 +71,9 @@ class BmkgService
         $data = $response->json('data');
 
         return [
+            'adm4' => $data['lokasi']['adm4'] ?? null,
+            'desa' => $data['lokasi']['desa'] ?? null,
+            'kecamatan' => $data['lokasi']['kecamatan'] ?? null,
             'lokasi' => $data['lokasi']['kotkab'] ?? 'Tidak diketahui',
             'provinsi' => $data['lokasi']['provinsi'] ?? 'Indonesia',
             'suhu' => $data['cuaca']['t'] ?? '--',
@@ -82,10 +85,35 @@ class BmkgService
         ];
     }
 
+    /**
+     * Daftar wilayah administrasi dari endpoint prakiraan-cuaca/adm.
+     *
+     * Isi satu tingkat saja, mis. ['adm1' => '53'] untuk semua kabupaten di NTT,
+     * ['adm2' => '53.11'] untuk kecamatan di Sumba Timur, ['adm3' => '53.11.16'] untuk desa
+     * di Kambera. Melempar exception bila API gagal, karena dipakai oleh perintah artisan.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function daftarWilayah(array $parameter): array
+    {
+        return Http::timeout(20)
+            ->retry(3, 1000)
+            ->withHeaders([
+                'X-Api-Key' => config('services.bmkg.api_key'),
+                'Accept' => 'application/json',
+            ])
+            ->get(rtrim(config('services.bmkg.base_url'), '/').'/prakiraan-cuaca/adm', $parameter)
+            ->throw()
+            ->json() ?? [];
+    }
+
     /** Data pengganti saat API BMKG gagal, supaya halaman tetap tampil. */
     private function fallbackWeather(): array
     {
         return [
+            'adm4' => null,
+            'desa' => null,
+            'kecamatan' => null,
             'lokasi' => 'Gagal memuat cuaca',
             'provinsi' => '--',
             'suhu' => '--',

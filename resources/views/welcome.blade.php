@@ -10,7 +10,7 @@
 
     {{-- 2. Cuaca terkini dan prakiraan --}}
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
-        <x-beranda.cuaca-terkini :cuaca="$presentWeather" />
+        <x-beranda.cuaca-terkini :cuaca="$presentWeather" :wilayah="$wilayahTerpilih" :daftar-wilayah="$daftarWilayah" />
         <x-beranda.prakiraan-tiga-hari />
     </div>
 
