@@ -2,42 +2,48 @@
 
 namespace App\Filament\Resources\Bulletins\Schemas;
 
-// Kita impor komponennya satu per satu di sini agar lebih bersih
-use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 
 class BulletinForm
 {
     public static function configure(Schema $schema): Schema
     {
-        // Perhatikan bagian ->schema([ di bawah ini yang menyambungkan semuanya
-        return $schema->schema([
-            
+        return $schema->components([
             TextInput::make('title')
+                ->label('Judul')
+                ->placeholder('Buletin Meteorologi')
                 ->required()
                 ->maxLength(255),
-            
+
             TextInput::make('edition')
-                ->maxLength(255)
-                ->default(null),
-            
+                ->label('Edisi')
+                ->placeholder('Edisi IV - April 2026')
+                ->maxLength(255),
+
             Textarea::make('description')
+                ->label('Deskripsi singkat')
                 ->columnSpanFull(),
-            
+
+            // Disk 'public' supaya bisa ditampilkan/diunduh pengunjung (butuh `php artisan storage:link`).
             FileUpload::make('cover_image')
-                ->label('Gambar Sampul (Cover)')
-                ->image() // Memastikan hanya file gambar yang bisa diunggah
-                ->directory('bulletin-covers'),
-            
-            // Kolom FileUpload yang sudah disesuaikan
+                ->label('Gambar sampul')
+                ->image()
+                ->disk('public')
+                ->directory('bulletin-covers')
+                ->visibility('public')
+                ->maxSize(4096),
+
             FileUpload::make('file')
-                ->label('Unggah File Buletin (PDF)')
+                ->label('File buletin (PDF)')
+                ->disk('public')
                 ->directory('bulletins')
+                ->visibility('public')
                 ->acceptedFileTypes(['application/pdf'])
+                ->maxSize(20480)
                 ->required(),
-                
-        ]); // Penutup array dan fungsi
+        ]);
     }
 }

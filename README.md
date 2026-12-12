@@ -90,6 +90,8 @@ Key ini milik pribadi pengelola proyek: simpan hanya di `.env` di komputer Anda,
 
   File database `database/database.sqlite` akan dibuat otomatis pada langkah berikutnya (jawab `yes` bila ditanya).
 
+**c. Identitas stasiun (opsional).** Alamat, telepon, email, dan jam layanan yang tampil di halaman Tentang Kami diisi lewat `STASIUN_NAMA`, `STASIUN_ALAMAT`, `STASIUN_TELEPON`, `STASIUN_EMAIL`, dan `STASIUN_JAM_LAYANAN`. Baris yang kosong tidak ditampilkan.
+
 ### 5. Buat tabel dan isi data wilayah
 
 ```powershell
@@ -176,12 +178,14 @@ Tes memakai database SQLite sementara di memori dan tidak memanggil API BMKG yan
 
 | Lokasi | Isi |
 |---|---|
-| `routes/web.php` | Daftar halaman (beranda, `/lokasi/terdekat`) |
-| `app/Http/Controllers/` | `HomeController` (beranda), `LokasiController` (tombol lokasi saya) |
+| `routes/web.php` | Daftar halaman: beranda, `/berita`, `/berita/{slug}`, `/buletin`, `/tentang-kami`, `/lokasi/terdekat` |
+| `app/Http/Controllers/` | `HomeController` (beranda), `ArticleController` (berita), `BulletinController` (buletin), `LokasiController` (tombol lokasi saya) |
 | `app/Services/BmkgService.php` | Semua pemanggilan API BMKG |
 | `app/Console/Commands/SyncWilayah.php` | Perintah `bmkg:sync-wilayah` |
 | `app/Filament/Resources/` | Panel admin: Artikel, Stasiun, Buletin |
 | `resources/views/welcome.blade.php` | Halaman beranda |
+| `resources/views/berita/`, `buletin/`, `tentang.blade.php` | Halaman berita, buletin, dan Tentang Kami |
+| `config/stasiun.php` | Identitas dan kontak stasiun, dibaca dari `.env` |
 | `resources/views/components/` | Komponen tampilan (`beranda/*`, `layout/*`) |
 | `config/services.php` (bagian `bmkg`) | Pengaturan API BMKG, dibaca dari `.env` |
 

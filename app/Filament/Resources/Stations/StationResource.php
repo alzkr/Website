@@ -18,7 +18,13 @@ class StationResource extends Resource
 {
     protected static ?string $model = Station::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedMapPin;
+
+    protected static ?string $modelLabel = 'stasiun';
+
+    protected static ?string $pluralModelLabel = 'Stasiun';
+
+    protected static ?int $navigationSort = 3;
 
     protected static ?string $recordTitleAttribute = 'name';
 

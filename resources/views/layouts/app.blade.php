@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BMKG SUMBA - @yield('title', 'Beranda')</title>
+    <title>@yield('title', 'Beranda') - {{ config('stasiun.nama') }}</title>
+    <meta name="description" content="@yield('description', 'Informasi cuaca terkini, berita, dan buletin dari '.config('stasiun.nama').', Nusa Tenggara Timur.')">
 
     {{-- Tailwind CSS dibangun lewat Vite (resources/css/app.css). Jalankan `npm run build` atau `npm run dev`. --}}
     @fonts

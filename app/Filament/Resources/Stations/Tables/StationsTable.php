@@ -15,24 +15,31 @@ class StationsTable
         return $table
             ->columns([
                 TextColumn::make('name')
+                    ->label('Nama')
                     ->searchable(),
                 TextColumn::make('latitude')
+                    ->label('Lintang')
                     ->numeric()
                     ->sortable(),
                 TextColumn::make('longitude')
+                    ->label('Bujur')
                     ->numeric()
                     ->sortable(),
                 TextColumn::make('temperature')
+                    ->label('Suhu (°C)')
                     ->numeric()
                     ->sortable(),
                 TextColumn::make('rainfall')
+                    ->label('Curah hujan')
                     ->searchable(),
                 TextColumn::make('created_at')
-                    ->dateTime()
+                    ->label('Dibuat')
+                    ->dateTime('d M Y H:i')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('updated_at')
-                    ->dateTime()
+                    ->label('Diubah')
+                    ->dateTime('d M Y H:i')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])

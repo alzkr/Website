@@ -27,3 +27,18 @@
         border-color: var(--color-gray-200, currentColor);
     }
 }
+
+/* Isi artikel dari RichEditor admin (tanpa plugin typography) */
+.isi-artikel {
+    @apply text-gray-700 leading-relaxed;
+
+    & > * + * { @apply mt-4; }
+    & h2 { @apply text-2xl font-bold text-gray-900 mt-8; }
+    & h3 { @apply text-xl font-bold text-gray-900 mt-6; }
+    & a { @apply text-blue-600 underline; }
+    & ul { @apply list-disc pl-6 space-y-1; }
+    & ol { @apply list-decimal pl-6 space-y-1; }
+    & blockquote { @apply border-l-4 border-bmkg-orange pl-4 italic text-gray-600; }
+    & img { @apply rounded-xl max-w-full h-auto; }
+    & strong { @apply font-bold text-gray-900; }
+}

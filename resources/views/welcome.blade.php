@@ -9,7 +9,7 @@
     <x-beranda.peringatan-dini />
 
     {{-- 2. Cuaca terkini dan prakiraan --}}
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
+    <div id="cuaca" class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12 scroll-mt-32">
         <x-beranda.cuaca-terkini :cuaca="$presentWeather" :wilayah="$wilayahTerpilih" :daftar-wilayah="$daftarWilayah" />
         <x-beranda.prakiraan-tiga-hari />
     </div>
@@ -32,7 +32,7 @@
                 </div>
 
                 <div class="flex justify-center mt-4">
-                    <a href="#" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold py-3 px-8 rounded-full transition shadow-md">
+                    <a href="{{ route('berita.index') }}" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold py-3 px-8 rounded-full transition shadow-md">
                         Lihat Semua Berita
                     </a>
                 </div>
@@ -43,7 +43,7 @@
                 <x-beranda.kartu-buletin :bulletin="$latestBulletin" />
 
                 <div class="flex justify-center mt-6">
-                    <a href="#" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold py-3 px-8 rounded-full transition shadow-md">
+                    <a href="{{ route('buletin.index') }}" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold py-3 px-8 rounded-full transition shadow-md">
                         Lihat Semua Buletin
                     </a>
                 </div>

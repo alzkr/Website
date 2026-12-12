@@ -12,16 +12,21 @@ class StationForm
         return $schema
             ->components([
                 TextInput::make('name')
+                    ->label('Nama pos/stasiun')
                     ->required(),
                 TextInput::make('latitude')
+                    ->label('Lintang (latitude)')
                     ->required()
                     ->numeric(),
                 TextInput::make('longitude')
+                    ->label('Bujur (longitude)')
                     ->required()
                     ->numeric(),
                 TextInput::make('temperature')
+                    ->label('Suhu (°C)')
                     ->numeric(),
-                TextInput::make('rainfall'),
+                TextInput::make('rainfall')
+                    ->label('Curah hujan'),
             ]);
     }
 }
