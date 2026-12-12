@@ -2,21 +2,18 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Article;
-use App\Models\Station; // Panggil model Station
+use App\Models\Bulletin;
+use App\Services\BmkgService;
 
 class HomeController extends Controller
 {
-    public function index()
+    public function index(BmkgService $bmkg)
     {
-        // Ambil data artikel
-        $articles = Article::latest()->get();
-        
-        // Ambil semua data stasiun pengamatan
-        $stations = Station::all(); 
-
-        // Kirim kedua data tersebut ke halaman depan
-        return view('welcome', compact('articles', 'stations'));
+        return view('welcome', [
+            'presentWeather' => $bmkg->presentWeather(),
+            'articles' => Article::latest()->take(3)->get(),
+            'latestBulletin' => Bulletin::latest()->first(),
+        ]);
     }
 }

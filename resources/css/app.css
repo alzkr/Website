@@ -2,8 +2,28 @@
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../views';
 
+/* Warna dan font identitas BMKG Sumba (dulu ada di tailwind.config versi CDN) */
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-bmkg-blue: #112f5c;   /* biru gelap */
+    --color-bmkg-orange: #ff8a00; /* oranye BMKG */
+    --color-bmkg-light: #f8fafc;  /* latar abu-abu sangat terang */
+}
+
+/*
+ * Tailwind 4 mengubah warna border bawaan menjadi currentColor.
+ * Baris ini mengembalikan perilaku Tailwind 3 (abu-abu muda), sama seperti saat masih memakai CDN.
+ */
+@layer base {
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
 }
