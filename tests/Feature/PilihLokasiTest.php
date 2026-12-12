@@ -70,7 +70,7 @@ class PilihLokasiTest extends TestCase
             ->assertSee('Kec. Tana Righu, Sumba Barat')
             ->assertSee('PILIH LOKASI');
 
-        Http::assertSent(fn (Request $r) => str_contains($r->url(), 'present-weather') && $r['adm4'] === '53.12.04.2017');
+        Http::assertSent(fn (Request $r) => str_contains($r->url(), 'present-weather') && ($r->data()['adm4'] ?? null) === '53.12.04.2017');
     }
 
     public function test_kode_wilayah_tidak_dikenal_memakai_default(): void
@@ -81,7 +81,7 @@ class PilihLokasiTest extends TestCase
             ->assertOk()
             ->assertSee('Mauliru');
 
-        Http::assertNotSent(fn (Request $r) => $r['adm4'] === '99.99.99.9999');
+        Http::assertNotSent(fn (Request $r) => ($r->data()['adm4'] ?? null) === '99.99.99.9999');
     }
 
     public function test_beranda_tetap_jalan_tanpa_data_wilayah(): void

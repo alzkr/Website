@@ -44,6 +44,14 @@ return [
         // Kabupaten yang wilayahnya bisa dipilih pengunjung (bmkg:sync-wilayah):
         // Sumba Timur, Sumba Barat, Sumba Tengah, Sumba Barat Daya
         'wilayah_adm2' => ['53.11', '53.12', '53.17', '53.18'],
+        // Bandara yang ditampilkan di widget cuaca bandara (urutan = urutan tab)
+        'bandara' => [
+            'WATU' => 'Umbu Mehang Kunda, Waingapu',
+            'WATK' => 'Tambolaka',
+        ],
+        // Peringatan dini (nowcasting): provinsi dicocokkan dari judul, lalu isinya harus menyebut kata ini
+        'provinsi' => 'Nusa Tenggara Timur',
+        'kata_kunci_wilayah' => 'Sumba',
     ],
 
 ];

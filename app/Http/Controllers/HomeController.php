@@ -20,8 +20,17 @@ class HomeController extends Controller
         $wilayah = $daftarWilayah->firstWhere('adm4', (string) $request->query('wilayah'))
             ?? $daftarWilayah->firstWhere('adm4', config('services.bmkg.default_adm4'));
 
+        $adm4 = $wilayah?->adm4;
+
+        $bandara = collect(config('services.bmkg.bandara'))
+            ->map(fn ($nama, $icao) => $bmkg->cuacaBandara($icao))
+            ->all();
+
         return view('welcome', [
-            'presentWeather' => $bmkg->presentWeather($wilayah?->adm4),
+            'peringatanDini' => $bmkg->peringatanDini() ?? [],
+            'presentWeather' => $bmkg->presentWeather($adm4),
+            'prakiraan' => $bmkg->prakiraan($adm4),
+            'bandara' => $bandara,
             'wilayahTerpilih' => $wilayah,
             'daftarWilayah' => $daftarWilayah,
             'articles' => Article::latest()->take(3)->get(),

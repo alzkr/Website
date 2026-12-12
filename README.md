@@ -133,6 +133,24 @@ Buka di browser:
 
 Tekan `Ctrl + C` di terminal untuk menghentikan server.
 
+### 9. (Opsional) Jalankan pembaruan data otomatis
+
+Website mengambil data BMKG lalu menyimpannya sementara (cache). Agar data selalu segar tanpa menunggu pengunjung, buka terminal kedua dan jalankan:
+
+```powershell
+php artisan schedule:work
+```
+
+Jadwalnya:
+
+- Setiap 10 menit: peringatan dini, cuaca bandara (WATU dan WATK), dan cuaca terkini lokasi bawaan.
+- Setiap jam: prakiraan cuaca lokasi bawaan.
+- Setiap bulan: daftar desa/kelurahan.
+
+Pembaruan juga bisa dijalankan sekali secara manual dengan `php artisan bmkg:perbarui-data --prakiraan`. Di server, cukup pasang satu cron `* * * * * cd /lokasi/web_sumba && php artisan schedule:run >> /dev/null 2>&1`.
+
+Tanpa langkah ini website tetap berjalan; data hanya diambil saat ada pengunjung.
+
 ---
 
 ## Ringkasan perintah (untuk yang sudah terbiasa)
@@ -180,14 +198,16 @@ Tes memakai database SQLite sementara di memori dan tidak memanggil API BMKG yan
 |---|---|
 | `routes/web.php` | Daftar halaman: beranda, `/berita`, `/berita/{slug}`, `/buletin`, `/tentang-kami`, `/lokasi/terdekat` |
 | `app/Http/Controllers/` | `HomeController` (beranda), `ArticleController` (berita), `BulletinController` (buletin), `LokasiController` (tombol lokasi saya) |
-| `app/Services/BmkgService.php` | Semua pemanggilan API BMKG |
+| `app/Services/BmkgService.php` | Semua pemanggilan API BMKG: cuaca terkini, prakiraan, cuaca bandara, peringatan dini (nowcasting). Kecepatan angin dari API (km/jam) diubah ke knot. |
 | `app/Console/Commands/SyncWilayah.php` | Perintah `bmkg:sync-wilayah` |
+| `app/Console/Commands/PerbaruiDataBmkg.php` | Perintah `bmkg:perbarui-data` (pembaruan data terjadwal) |
+| `routes/console.php` | Jadwal perintah otomatis |
 | `app/Filament/Resources/` | Panel admin: Artikel, Stasiun, Buletin |
 | `resources/views/welcome.blade.php` | Halaman beranda |
 | `resources/views/berita/`, `buletin/`, `tentang.blade.php` | Halaman berita, buletin, dan Tentang Kami |
 | `config/stasiun.php` | Identitas dan kontak stasiun, dibaca dari `.env` |
 | `resources/views/components/` | Komponen tampilan (`beranda/*`, `layout/*`) |
-| `config/services.php` (bagian `bmkg`) | Pengaturan API BMKG, dibaca dari `.env` |
+| `config/services.php` (bagian `bmkg`) | Pengaturan API BMKG (kunci, lokasi bawaan, daftar bandara, kata kunci wilayah peringatan dini), dibaca dari `.env` |
 
 ## Catatan keamanan
 

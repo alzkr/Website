@@ -44,7 +44,8 @@ class HomePageTest extends TestCase
             ->assertSee('Cerah')
             ->assertDontSee('API Bermasalah');
 
-        Http::assertSent(fn (Request $request) => $request->hasHeader('X-Api-Key', 'kunci-tes')
+        Http::assertSent(fn (Request $request) => str_contains($request->url(), 'present-weather')
+            && $request->hasHeader('X-Api-Key', 'kunci-tes')
             && $request['adm4'] === '53.11.16.1004');
     }
 
@@ -69,9 +70,12 @@ class HomePageTest extends TestCase
 
     public function test_hasil_gagal_tidak_disimpan_di_cache(): void
     {
-        Http::fakeSequence('api.bmkg.test/*')
-            ->push(['error' => 'down'], 500)
-            ->push(['data' => ['lokasi' => ['kotkab' => 'Sumba Timur'], 'cuaca' => ['weather_desc' => 'Berawan']]]);
+        Http::fake([
+            'api.bmkg.test/present-weather*' => Http::sequence()
+                ->push(['error' => 'down'], 500)
+                ->push(['data' => ['lokasi' => ['kotkab' => 'Sumba Timur'], 'cuaca' => ['weather_desc' => 'Berawan']]]),
+            '*' => Http::response([], 500),
+        ]);
 
         $this->get('/')->assertSee('API Bermasalah');
         $this->get('/')->assertSee('Berawan');

@@ -6,12 +6,12 @@
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
 
     {{-- 1. Peringatan dini cuaca ekstrem --}}
-    <x-beranda.peringatan-dini />
+    <x-beranda.peringatan-dini :peringatan="$peringatanDini" />
 
     {{-- 2. Cuaca terkini dan prakiraan --}}
     <div id="cuaca" class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12 scroll-mt-32">
         <x-beranda.cuaca-terkini :cuaca="$presentWeather" :wilayah="$wilayahTerpilih" :daftar-wilayah="$daftarWilayah" />
-        <x-beranda.prakiraan-tiga-hari />
+        <x-beranda.prakiraan-tiga-hari :prakiraan="$prakiraan" :wilayah="$wilayahTerpilih" />
     </div>
 
     {{-- 3. Publikasi: berita dan buletin --}}
@@ -51,10 +51,10 @@
         </div>
     </div>
 
-    {{-- 4. Dasbor data realtime --}}
+    {{-- 4. Cuaca bandara --}}
     <div class="mb-16">
         <h2 class="text-2xl font-bold text-bmkg-blue mb-6">Dasbor Data Realtime</h2>
-        <x-beranda.cuaca-bandara />
+        <x-beranda.cuaca-bandara :bandara="$bandara" />
     </div>
 
     {{-- 5. Layanan informasi --}}

@@ -1,33 +1,60 @@
-{{-- Prakiraan 3 hari (masih statis, lihat Tahap 4) --}}
+{{-- Prakiraan cuaca 3 hari + per 3 jam untuk desa terpilih (BmkgService::prakiraan) --}}
+@props(['prakiraan' => null, 'wilayah' => null])
+
+@php
+    $zona = \App\Services\BmkgService::ZONA_WAKTU;
+    $hariIni = now($zona)->toDateString();
+    $namaHari = fn (string $tanggal) => match ($tanggal) {
+        $hariIni => 'Hari ini',
+        now($zona)->addDay()->toDateString() => 'Besok',
+        default => \Carbon\Carbon::parse($tanggal)->translatedFormat('l'),
+    };
+@endphp
+
 <div class="bg-bmkg-blue text-white rounded-2xl p-6 shadow-xl flex flex-col border border-blue-900/50">
-    <h2 class="text-xs font-bold tracking-widest text-blue-300 mb-4 border-b border-blue-800 pb-3">PRAKIRAAN 3 HARI</h2>
-    <div class="flex-1 flex flex-col justify-center space-y-4">
-        <div class="flex justify-between items-center py-2 border-b border-blue-800/30">
-            <div class="font-bold w-16">Kamis</div>
-            <div class="flex items-center gap-2 text-yellow-400">
-                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3v2m0 14v2m9-9h-2M5 12H3m14.071-7.071l-1.414 1.414M6.343 17.657l-1.414 1.414m12.728 0l-1.414-1.414M6.343 6.343L4.929 4.929M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
-                <span class="text-white text-sm font-medium">30&deg; / 24&deg;</span>
-            </div>
-            <div class="text-blue-300 text-sm font-bold">40%</div>
+    <h2 class="text-xs font-bold tracking-widest text-blue-300 mb-1">PRAKIRAAN CUACA</h2>
+    <p class="text-xs text-blue-400 mb-4 border-b border-blue-800 pb-3">{{ $wilayah?->desa ?? 'Lokasi bawaan' }}</p>
+
+    @if (! $prakiraan)
+        <div class="flex-1 flex items-center justify-center text-sm text-blue-300 text-center py-8">
+            Prakiraan belum dapat dimuat.<br>Silakan coba beberapa saat lagi.
         </div>
-        <div class="flex justify-between items-center py-2 border-b border-blue-800/30">
-            <div class="font-bold w-16">Jumat</div>
-            <div class="flex items-center gap-2 text-gray-300">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path></svg>
-                <span class="text-white text-sm font-medium">28&deg; / 23&deg;</span>
-            </div>
-            <div class="text-blue-300 text-sm font-bold">75%</div>
+    @else
+        <div class="space-y-1">
+            @foreach ($prakiraan['harian'] as $hari)
+                <div class="flex justify-between items-center gap-2 py-2 border-b border-blue-800/30 last:border-0">
+                    <div class="w-20">
+                        <div class="font-bold text-sm">{{ $namaHari($hari['tanggal']) }}</div>
+                        <div class="text-[11px] text-blue-300">{{ \Carbon\Carbon::parse($hari['tanggal'])->translatedFormat('d M') }}</div>
+                    </div>
+                    <div class="flex items-center gap-2 flex-1 min-w-0">
+                        @if ($hari['ikon'])
+                            <img src="{{ $hari['ikon'] }}" alt="" class="w-8 h-8 shrink-0">
+                        @endif
+                        <span class="text-xs text-blue-100 truncate">{{ $hari['kondisi'] }}</span>
+                    </div>
+                    <div class="text-sm font-bold whitespace-nowrap">{{ $hari['suhu_min'] }}&deg; / {{ $hari['suhu_maks'] }}&deg;</div>
+                </div>
+            @endforeach
         </div>
-        <div class="flex justify-between items-center py-2">
-            <div class="font-bold w-16">Sabtu</div>
-            <div class="flex items-center gap-2 text-blue-400">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>
-                <span class="text-white text-sm font-medium">27&deg; / 22&deg;</span>
+
+        @if ($prakiraan['per3jam'])
+            <h3 class="text-[11px] font-bold tracking-widest text-blue-300 mt-5 mb-2">24 JAM KE DEPAN</h3>
+            <div class="flex gap-2 overflow-x-auto pb-1">
+                @foreach ($prakiraan['per3jam'] as $jam)
+                    <div class="shrink-0 w-16 bg-blue-900/40 border border-blue-800/50 rounded-lg py-2 text-center" title="{{ $jam['kondisi'] }}">
+                        <div class="text-[11px] text-blue-300">{{ substr($jam['waktu'], 11, 2) }}.00</div>
+                        @if ($jam['ikon'])
+                            <img src="{{ $jam['ikon'] }}" alt="{{ $jam['kondisi'] }}" class="w-8 h-8 mx-auto">
+                        @endif
+                        <div class="text-sm font-bold">{{ $jam['suhu'] }}&deg;</div>
+                    </div>
+                @endforeach
             </div>
-            <div class="text-blue-300 text-sm font-bold">85%</div>
-        </div>
-    </div>
-    <div class="text-[11px] text-blue-400 mt-6 text-center bg-blue-900/30 py-2 rounded-lg">
-        Sumber data: BMKG - Diperbarui setiap 6 jam
+        @endif
+    @endif
+
+    <div class="text-[11px] text-blue-400 mt-auto pt-4 text-center">
+        Sumber: BMKG &middot; waktu dalam WITA
     </div>
 </div>
