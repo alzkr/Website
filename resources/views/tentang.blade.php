@@ -65,7 +65,9 @@
                             <dt class="text-blue-300 text-xs">{{ $label }}</dt>
                             <dd class="font-medium">
                                 @if ($label === 'Email')
-                                    <a href="mailto:{{ $nilai }}" class="hover:text-bmkg-orange">{{ $nilai }}</a>
+                                    <a href="mailto:{{ $nilai }}" class="hover:text-bmkg-orange break-all">{{ $nilai }}</a>
+                                @elseif ($label === 'Telepon')
+                                    <a href="tel:{{ preg_replace('/[^0-9+]/', '', $nilai) }}" class="hover:text-bmkg-orange">{{ $nilai }}</a>
                                 @else
                                     {{ $nilai }}
                                 @endif

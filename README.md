@@ -90,7 +90,7 @@ Key ini milik pribadi pengelola proyek: simpan hanya di `.env` di komputer Anda,
 
   File database `database/database.sqlite` akan dibuat otomatis pada langkah berikutnya (jawab `yes` bila ditanya).
 
-**c. Identitas stasiun (opsional).** Alamat, telepon, email, dan jam layanan yang tampil di halaman Tentang Kami diisi lewat `STASIUN_NAMA`, `STASIUN_ALAMAT`, `STASIUN_TELEPON`, `STASIUN_EMAIL`, dan `STASIUN_JAM_LAYANAN`. Baris yang kosong tidak ditampilkan.
+**c. Identitas stasiun (opsional).** Nama resmi, alamat, telepon, email, dan jam layanan stasiun sudah tersimpan di `config/stasiun.php`. Isi `STASIUN_NAMA`, `STASIUN_ALAMAT`, `STASIUN_TELEPON`, `STASIUN_EMAIL`, atau `STASIUN_JAM_LAYANAN` di `.env` hanya bila ingin menggantinya.
 
 ### 5. Buat tabel dan isi data wilayah
 
