@@ -1,58 +1,189 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Website BMKG Sumba
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Website stasiun BMKG di Pulau Sumba, Nusa Tenggara Timur. Halaman publik menampilkan cuaca terkini dari API BMKG (bisa dipilih per desa di 4 kabupaten Sumba), berita, dan buletin. Konten dikelola lewat panel admin di `/admin`.
 
-## About Laravel
+**Teknologi:** Laravel 13 (PHP 8.3), Filament 5 (panel admin), PostgreSQL, Blade, Tailwind CSS 4 + Vite.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Menjalankan di komputer sendiri
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Panduan ini ditulis untuk Windows. Untuk macOS/Linux langkahnya sama, hanya cara memasang programnya yang berbeda.
 
-## Learning Laravel
+### 1. Program yang perlu dipasang
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+| Program | Versi | Catatan |
+|---|---|---|
+| PHP | 8.3 atau lebih baru | Ekstensi yang harus aktif: `intl`, `mbstring`, `fileinfo`, `gd`, `zip`, `curl`, `openssl`, `pdo_pgsql` (atau `pdo_sqlite`) |
+| Composer | 2.x | https://getcomposer.org |
+| Node.js | 20 atau lebih baru (disertai npm) | https://nodejs.org |
+| PostgreSQL | 14 atau lebih baru | Opsional, lihat langkah 4 untuk alternatif SQLite |
+| Git | terbaru | https://git-scm.com |
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Cara paling mudah di Windows adalah memakai **[Laragon](https://laragon.org)**, yang sudah berisi PHP, Composer, Node.js, dan PostgreSQL dengan ekstensi yang sesuai.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+Cek apakah semuanya sudah terpasang dengan membuka terminal (PowerShell) lalu menjalankan:
 
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```powershell
+php -v
+composer -V
+node -v
+npm -v
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 2. Ambil kode dari GitHub
 
-## Contributing
+```powershell
+git clone https://github.com/alzkr/Website.git web_sumba
+cd web_sumba
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 3. Pasang dependensi
 
-## Code of Conduct
+```powershell
+composer install
+npm install
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 4. Siapkan file pengaturan `.env`
 
-## Security Vulnerabilities
+Salin file contoh, lalu buat kunci aplikasi:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```powershell
+copy .env.example .env
+php artisan key:generate
+```
 
-## License
+Buka file `.env` dengan editor teks, lalu sesuaikan bagian berikut.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+**a. API key BMKG.** Tanpa key ini, kotak cuaca akan menampilkan "API Bermasalah". Key tidak disimpan di GitHub demi keamanan, jadi minta ke pengelola proyek lalu isi:
+
+```env
+BMKG_API_KEY=isi_key_dari_pengelola
+```
+
+**b. Database.** Pilih salah satu:
+
+- **PostgreSQL (disarankan, sama seperti versi asli).** Buat database kosong bernama `web_sumba` (misalnya lewat pgAdmin atau HeidiSQL), lalu isi kata sandi PostgreSQL Anda:
+
+  ```env
+  DB_CONNECTION=pgsql
+  DB_HOST=127.0.0.1
+  DB_PORT=5432
+  DB_DATABASE=web_sumba
+  DB_USERNAME=postgres
+  DB_PASSWORD=kata_sandi_postgres_anda
+  ```
+
+- **SQLite (paling cepat untuk sekadar mencoba, tanpa memasang PostgreSQL).** Ubah menjadi seperti ini (baris `DB_HOST` sampai `DB_PASSWORD` diberi tanda `#`):
+
+  ```env
+  DB_CONNECTION=sqlite
+  # DB_HOST=127.0.0.1
+  # DB_PORT=5432
+  # DB_DATABASE=web_sumba
+  # DB_USERNAME=postgres
+  # DB_PASSWORD=
+  ```
+
+  File database `database/database.sqlite` akan dibuat otomatis pada langkah berikutnya (jawab `yes` bila ditanya).
+
+### 5. Buat tabel dan isi data wilayah
+
+```powershell
+php artisan migrate
+php artisan bmkg:sync-wilayah
+php artisan storage:link
+```
+
+- `migrate` membuat semua tabel database.
+- `bmkg:sync-wilayah` mengambil daftar 470 desa/kelurahan di Sumba dari API BMKG (sekitar 30 detik, butuh internet dan `BMKG_API_KEY`). Daftar ini dipakai untuk pilihan lokasi cuaca di beranda.
+- `storage:link` supaya gambar berita dan cover buletin yang diunggah lewat admin bisa tampil.
+
+### 6. Bangun tampilan (CSS/JS)
+
+```powershell
+npm run build
+```
+
+Ulangi perintah ini setiap kali ada perubahan pada file tampilan (`resources/views`, `resources/css`, `resources/js`). Saat sedang mengubah tampilan, bisa juga pakai `npm run dev` di terminal terpisah agar perubahan langsung terlihat.
+
+### 7. Buat akun admin
+
+```powershell
+php artisan make:filament-user
+```
+
+Isi nama, email, dan kata sandi. Akun ini dipakai untuk masuk ke panel admin.
+
+### 8. Jalankan website
+
+```powershell
+php artisan serve
+```
+
+Buka di browser:
+
+- Beranda: http://localhost:8000
+- Panel admin: http://localhost:8000/admin
+
+Tekan `Ctrl + C` di terminal untuk menghentikan server.
+
+---
+
+## Ringkasan perintah (untuk yang sudah terbiasa)
+
+```powershell
+git clone https://github.com/alzkr/Website.git web_sumba
+cd web_sumba
+composer install
+npm install
+copy .env.example .env
+php artisan key:generate
+# edit .env: isi BMKG_API_KEY dan pengaturan database
+php artisan migrate
+php artisan bmkg:sync-wilayah
+php artisan storage:link
+npm run build
+php artisan make:filament-user
+php artisan serve
+```
+
+## Masalah yang sering muncul
+
+| Gejala | Penyebab dan solusi |
+|---|---|
+| Kotak cuaca menampilkan "API Bermasalah" | `BMKG_API_KEY` di `.env` kosong atau salah. Setelah diubah, jalankan `php artisan config:clear`. |
+| `cURL error 60: SSL certificate problem` | PHP belum punya daftar sertifikat. Unduh `cacert.pem` dari https://curl.se/docs/caextract.html, lalu di `php.ini` isi `curl.cainfo` dan `openssl.cafile` dengan lokasi file tersebut. Jangan mematikan verifikasi SSL. Laragon sudah mengatur ini. |
+| `could not find driver` saat `migrate` | Ekstensi `pdo_pgsql` (atau `pdo_sqlite`) belum aktif di `php.ini`. |
+| Composer gagal karena `ext-intl` / `ext-zip` | Aktifkan ekstensi tersebut di `php.ini`, lalu ulangi `composer install`. |
+| Halaman tampil tanpa gaya (polos) atau error `Vite manifest not found` | Belum menjalankan `npm run build`. |
+| Pilihan lokasi (Kabupaten/Kecamatan/Desa) tidak muncul | Tabel wilayah masih kosong. Jalankan `php artisan bmkg:sync-wilayah`. |
+| Tombol "Pakai lokasi saya" tidak muncul / ditolak | Browser hanya mengizinkan akses lokasi di `localhost` atau situs HTTPS, dan pengunjung harus mengizinkannya. |
+| Gambar berita tidak tampil | Jalankan `php artisan storage:link`. |
+
+## Menjalankan tes
+
+```powershell
+php artisan test
+```
+
+Tes memakai database SQLite sementara di memori dan tidak memanggil API BMKG yang asli, jadi aman dijalankan kapan saja.
+
+## Struktur singkat
+
+| Lokasi | Isi |
+|---|---|
+| `routes/web.php` | Daftar halaman (beranda, `/lokasi/terdekat`) |
+| `app/Http/Controllers/` | `HomeController` (beranda), `LokasiController` (tombol lokasi saya) |
+| `app/Services/BmkgService.php` | Semua pemanggilan API BMKG |
+| `app/Console/Commands/SyncWilayah.php` | Perintah `bmkg:sync-wilayah` |
+| `app/Filament/Resources/` | Panel admin: Artikel, Stasiun, Buletin |
+| `resources/views/welcome.blade.php` | Halaman beranda |
+| `resources/views/components/` | Komponen tampilan (`beranda/*`, `layout/*`) |
+| `config/services.php` (bagian `bmkg`) | Pengaturan API BMKG, dibaca dari `.env` |
+
+## Catatan keamanan
+
+- Jangan pernah meng-commit file `.env` (sudah diabaikan oleh `.gitignore`), karena berisi API key dan kata sandi database.
+- Untuk server produksi, set `APP_ENV=production` dan `APP_DEBUG=false`.
