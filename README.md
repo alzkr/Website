@@ -120,6 +120,15 @@ php artisan make:filament-user
 
 Isi nama, email, dan kata sandi. Akun ini dipakai untuk masuk ke panel admin.
 
+Akun berikutnya (misalnya petugas yang mengunggah berita dan buletin) dibuat dari panel admin, di menu **Pengguna**. Tidak ada pendaftaran publik, dan semua akun punya hak yang sama. Akun yang sedang dipakai tidak bisa menghapus dirinya sendiri.
+
+## Mengunggah buletin
+
+Buletin bisa berupa flipbook Heyzine, file PDF, atau keduanya (minimal salah satu):
+
+- **Heyzine:** di Heyzine buka flipbook, pilih *Share* > *Web / Embed*, lalu salin tautan (`https://heyzine.com/flip-book/....html`) atau seluruh kode embed `<iframe>`. Tempel ke kolom "Tautan flipbook Heyzine". Pengunjung akan melihat preview flipbook di halaman buletin. Hanya tautan dari heyzine.com yang diterima.
+- **PDF:** bila diunggah, pengunjung juga mendapat tombol "Unduh PDF".
+
 ### 8. Jalankan website
 
 ```powershell
@@ -196,13 +205,13 @@ Tes memakai database SQLite sementara di memori dan tidak memanggil API BMKG yan
 
 | Lokasi | Isi |
 |---|---|
-| `routes/web.php` | Daftar halaman: beranda, `/berita`, `/berita/{slug}`, `/buletin`, `/tentang-kami`, `/lokasi/terdekat` |
+| `routes/web.php` | Daftar halaman: beranda, `/berita`, `/berita/{slug}`, `/buletin`, `/buletin/{id}`, `/tentang-kami`, `/lokasi/terdekat` |
 | `app/Http/Controllers/` | `HomeController` (beranda), `ArticleController` (berita), `BulletinController` (buletin), `LokasiController` (tombol lokasi saya) |
 | `app/Services/BmkgService.php` | Semua pemanggilan API BMKG: cuaca terkini, prakiraan, cuaca bandara, peringatan dini (nowcasting). Kecepatan angin dari API (km/jam) diubah ke knot. |
 | `app/Console/Commands/SyncWilayah.php` | Perintah `bmkg:sync-wilayah` |
 | `app/Console/Commands/PerbaruiDataBmkg.php` | Perintah `bmkg:perbarui-data` (pembaruan data terjadwal) |
 | `routes/console.php` | Jadwal perintah otomatis |
-| `app/Filament/Resources/` | Panel admin: Artikel, Stasiun, Buletin |
+| `app/Filament/Resources/` | Panel admin: Artikel, Buletin, Stasiun, Pengguna |
 | `resources/views/welcome.blade.php` | Halaman beranda |
 | `resources/views/berita/`, `buletin/`, `tentang.blade.php` | Halaman berita, buletin, dan Tentang Kami |
 | `config/stasiun.php` | Identitas dan kontak stasiun, dibaca dari `.env` |

@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\Bulletins\Schemas;
 
+use App\Models\Bulletin;
+use Closure;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -36,14 +38,29 @@ class BulletinForm
                 ->visibility('public')
                 ->maxSize(4096),
 
+            Textarea::make('heyzine_url')
+                ->label('Tautan flipbook Heyzine')
+                ->placeholder('https://heyzine.com/flip-book/xxxxxxxx.html')
+                ->helperText('Tempel tautan flipbook, atau kode embed dari Heyzine (Share > Web / Embed). Pengunjung akan melihat preview flipbook di website.')
+                ->rows(2)
+                ->columnSpanFull()
+                ->requiredWithout('file')
+                ->validationMessages(['required_without' => 'Isi tautan Heyzine atau unggah file PDF.'])
+                ->rule(fn (): Closure => function (string $attribute, $value, Closure $fail) {
+                    if (filled($value) && ! Bulletin::rapikanUrlHeyzine($value)) {
+                        $fail('Gunakan tautan https dari heyzine.com.');
+                    }
+                })
+                ->dehydrateStateUsing(fn (?string $state) => Bulletin::rapikanUrlHeyzine($state)),
+
             FileUpload::make('file')
-                ->label('File buletin (PDF)')
+                ->label('File buletin (PDF, opsional)')
+                ->helperText('Bila diisi, pengunjung juga bisa mengunduh PDF.')
                 ->disk('public')
                 ->directory('bulletins')
                 ->visibility('public')
                 ->acceptedFileTypes(['application/pdf'])
-                ->maxSize(20480)
-                ->required(),
+                ->maxSize(20480),
         ]);
     }
 }

@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Bulletins\Tables;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
@@ -20,6 +21,14 @@ class BulletinsTable
                 TextColumn::make('edition')
                     ->label('Edisi')
                     ->searchable(),
+                IconColumn::make('heyzine_url')
+                    ->state(fn ($record) => filled($record->heyzine_url))
+                    ->label('Heyzine')
+                    ->boolean(),
+                IconColumn::make('file')
+                    ->state(fn ($record) => filled($record->file))
+                    ->label('PDF')
+                    ->boolean(),
                 TextColumn::make('created_at')
                     ->label('Dibuat')
                     ->dateTime('d M Y H:i')

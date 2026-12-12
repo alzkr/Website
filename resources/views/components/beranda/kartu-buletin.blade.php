@@ -1,7 +1,7 @@
 {{-- Kartu buletin terbaru --}}
 @props(['bulletin' => null])
 
-<a href="{{ $bulletin?->fileTersedia() ? route('buletin.unduh', $bulletin) : route('buletin.index') }}" class="bg-white rounded-3xl p-5 flex flex-col h-full hover:shadow-lg transition duration-300 border border-gray-100 group">
+<a href="{{ $bulletin ? route('buletin.show', $bulletin) : route('buletin.index') }}" class="bg-white rounded-3xl p-5 flex flex-col h-full hover:shadow-lg transition duration-300 border border-gray-100 group">
     <!-- Area Cover Gambar Buletin -->
     <div class="w-full aspect-[3/4] rounded-2xl overflow-hidden mb-5 shrink-0 bg-gray-100 flex items-center justify-center border border-gray-200/50">
         @if($bulletin && $bulletin->cover_image)
